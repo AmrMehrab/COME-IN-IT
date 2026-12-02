@@ -129,6 +129,12 @@ export default function Onboarding() {
       ["not_started", "failed", "retry_required"].includes(kycState),
   );
 
+  useEffect(() => {
+    if (kycState === "verified") {
+      setLocation("/profile");
+    }
+  }, [kycState, setLocation]);
+
   const tryStartLogin = () => {
     try {
       window.location.assign("/api/oauth/google/start");
@@ -287,6 +293,7 @@ export default function Onboarding() {
                       {kyc.data.latest?.submittedAt && <p className="mt-2 text-xs opacity-80">آخر تحديث معروف: {new Intl.DateTimeFormat("ar", { dateStyle: "medium", timeStyle: "short" }).format(new Date(kyc.data.latest.submittedAt))}</p>}
                     </div>
                     {verificationUrl && <div className="mt-4 rounded-2xl border border-teal-200 bg-teal-50 p-4"><p className="text-sm font-bold text-teal-900">جلسة Didit جاهزة</p><p className="mt-1 text-xs leading-6 text-teal-900/80">افتح صفحة التحقق في نافذة جديدة، ثم عد إلى هذه الصفحة لتحديث الحالة.</p><a href={verificationUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white hover:bg-teal-800">فتح Didit <ExternalLink className="h-4 w-4" aria-hidden="true" /></a></div>}
+                    {kycState === "verified" && <button type="button" onClick={() => setLocation("/profile")} className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#0f2a44] px-4 py-3 text-sm font-bold text-white hover:bg-[#173d5e]">صفحتي الشخصية / My Profile</button>}
                     {kycState === "in_progress" || kycState === "awaiting_result" ? <div className="mt-4 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 text-sm leading-6 text-blue-900">لن نبدأ جلسة بديلة بينما التحقق الحالي معلّق. استخدم زر تحديث الحالة بعد إكمال الخطوات لدى Didit.</div> : null}
                   </>
                 )}

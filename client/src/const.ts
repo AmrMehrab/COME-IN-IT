@@ -1,5 +1,5 @@
 const AUTH_RETURN_TO_KEY = "comein.auth.returnTo";
-const ALLOWED_AUTH_RETURN_PATHS = new Set(["/onboarding"]);
+const ALLOWED_AUTH_RETURN_PATHS = new Set(["/kyc", "/profile"]);
 
 type LoginOptions = { returnTo?: string };
 type ClickEventArgument = { preventDefault: () => void };
